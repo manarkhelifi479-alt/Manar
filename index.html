@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Joelle Cosmétique | Premium Beauty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-brand">Joelle <span>Cosmétique</span></a>
+  <ul class="nav-links">
+    <li><a href="#hero" class="active">الرئيسية</a></li>
+    <li><a href="#products">المنتجات</a></li>
+    <li><a href="#brands">العلامات</a></li>
+    <li><a href="#ritual">روتين</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()" aria-label="السلة">
+      🛍
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <a href="#products" class="nav-cta">تسوق الآن</a>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-text">Beauty</div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-eyebrow">روتين التألق الحديث</p>
+        <h1 class="hero-title">جمال <em>راقٍ</em><br>يُعبّر عن<br>ثقتكِ الهادئة</h1>
+        <p class="hero-body">Joelle Cosmétique تقدّم قوامات متطوّرة وتركيبات مصقولة بلمسة minimalist لتمنحكِ روتيناً فاخراً يشعر بالسهولة كل يوم.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn-primary">تسوّقي الأبرز</a>
+          <a href="#ritual" class="btn-outline">روتيننا</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric"><strong>96%</strong><span>لاحظن نعومة أكبر<br>خلال أسبوعين</span></div>
+          <div class="metric"><strong>4.9⭐</strong><span>متوسط رضا<br>العميلات</span></div>
+          <div class="metric"><strong>Vegan</strong><span>تركيبات نظيفة<br>بمستخلصات نباتية</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-orb"></div>
+        <div class="product-float pf-top">
+          <div class="pf-dot rose"></div>
+          <div class="pf-name">Luna Serum</div>
+          <div class="pf-sub">مُشرّق + مُرمّم</div>
+          <div class="pf-price">1 850 DA</div>
+        </div>
+        <div class="product-float pf-bottom">
+          <div class="pf-dot gold"></div>
+          <div class="pf-name">Calming Cleanser</div>
+          <div class="pf-sub">لطيف متوازن pH</div>
+          <div class="pf-price">1 200 DA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">VENUS Cosmetics</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Ruby Rose</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Clean Beauty</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Vegan Formula</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Dermatologist Tested</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">جمال أصيل</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">VENUS Cosmetics</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Ruby Rose</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Clean Beauty</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Vegan Formula</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Dermatologist Tested</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">جمال أصيل</span>
+    <span class="marquee-sep">✦</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section reveal" id="products">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">أبرز المنتجات</p>
+      <h2 class="section-title">مختارات <em>يومية</em> للصباح والمساء</h2>
+      <p class="section-sub">تشكيلة مُعدَّة بعناية تجمع بين VENUS وRUBY ROSE لروتين متكامل.</p>
+    </div>
+    <div class="brand-tabs" id="brandTabs">
+      <button class="tab-btn active" onclick="filterProducts('all',this)">الكل</button>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands-section reveal" id="brands">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow" style="color:var(--gold-light)">علاماتنا التجارية</p>
+      <h2 class="section-title">مكتبتنا من <em>أفضل</em> العلامات</h2>
+    </div>
+    <div class="brands-grid">
+      <div class="brand-card-big">
+        <div class="brand-name">VENUS</div>
+        <div class="brand-tagline">Premium Skincare & Makeup</div>
+        <div class="brand-desc">علامة عالمية متخصصة في منتجات العناية بالبشرة والمكياج بتركيبات طبيعية ناعمة تُناسب جميع أنواع البشرة.</div>
+        <div class="brand-items">
+          <span class="brand-pill">سيروم</span>
+          <span class="brand-pill">كريمات</span>
+          <span class="brand-pill">أحمر شفاه</span>
+          <span class="brand-pill">فاونديشن</span>
+          <span class="brand-pill">مرطّب</span>
+        </div>
+      </div>
+      <div class="brand-card-big">
+        <div class="brand-name">RUBY ROSE</div>
+        <div class="brand-tagline">Bold Color & Glamour</div>
+        <div class="brand-desc">علامة برازيلية أيقونية بألوان جريئة وتركيبات عصرية طويلة الثبات، تُعبّر عن الجرأة والأناقة معاً.</div>
+        <div class="brand-items">
+          <span class="brand-pill">ريميل</span>
+          <span class="brand-pill">كونتور</span>
+          <span class="brand-pill">ظلال عيون</span>
+          <span class="brand-pill">بريمر</span>
+          <span class="brand-pill">إضاءة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL -->
+<section class="ritual-section reveal" id="ritual">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">روتين الاهتمام</p>
+      <h2 class="section-title">أربع خطوات <em>لبشرة</em> مثالية</h2>
+    </div>
+    <div class="ritual-steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">🌸</div>
+        <div class="step-title">التنظيف اللطيف</div>
+        <div class="step-desc">ابدئي بمنظّف pH-balanced لإزالة الشوائب مع الحفاظ على حاجز البشرة الطبيعي.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">💧</div>
+        <div class="step-title">الترطيب العميق</div>
+        <div class="step-desc">سيروم غني بالمكوّنات النشطة يُغذّي طبقات البشرة العميقة ويُشرق البشرة.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">✨</div>
+        <div class="step-title">المكياج الراقي</div>
+        <div class="step-desc">أسبقي بالبريمر ثم الفاونديشن لتغطية طبيعية تدوم طوال اليوم بثقة.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon">🌙</div>
+        <div class="step-title">العناية الليلية</div>
+        <div class="step-desc">أثناء النوم تنشغل كريمات الليل بإصلاح البشرة وإعادة الحيوية لصباح مُشرق.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section reveal">
+  <blockquote class="big-quote">
+    "روتين العناية يجب أن يشعر كطقس <em>خاص</em>—<br>هادئ، مُجدِّد، ودقيق بشكل جميل."
+  </blockquote>
+  <p class="quote-attribution">— Joelle Cosmétique</p>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Joelle Cosmétique</div>
+        <div class="footer-brand-desc">أساسيات الجمال الفاخرة المُصمَّمة لروتين عصري ومُصقَّل يُعبّر عن أناقتك الحقيقية.</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">تسوّقي</div>
+        <a href="#products">كل المنتجات</a>
+        <a href="#brands">VENUS</a>
+        <a href="#brands">RUBY ROSE</a>
+        <a href="#products">العروض</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">معلومات</div>
+        <a href="#">من نحن</a>
+        <a href="#">المدوّنة</a>
+        <a href="#">روتيننا</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">تواصلي معنا</div>
+        <a href="#">واتساب</a>
+        <a href="#">إنستغرام</a>
+        <a href="#">فيسبوك</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Joelle Cosmétique. جميع الحقوق محفوظة.</span>
+      <span class="footer-copy">الدفع عند الاستلام · توصيل سريع</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div class="cart-title">سلّة التسوق</div>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items-list" id="cartItemsList">
+    <div class="empty-cart">سلّتك فارغة حتى الآن</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>المجموع الكلي</span>
+      <strong id="cartTotalAmt">0 DA</strong>
+    </div>
+    <form class="order-form" id="orderForm" onsubmit="submitOrder(event)">
+      <label>الاسم<input type="text" id="custName" placeholder="الاسم الكامل" required/></label>
+      <label>الهاتف<input type="tel" id="custPhone" placeholder="06XXXXXXXX" required/></label>
+      <label>العنوان<input type="text" id="custAddress" placeholder="عنوان التوصيل" required/></label>
+      <label>ملاحظات<textarea id="custNotes" placeholder="أي ملاحظات إضافية..."></textarea></label>
+      <button type="submit" class="whatsapp-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        طلب عبر واتساب
+      </button>
+      <p style="font-size:0.7rem;color:var(--ink-soft);text-align:center;margin-top:4px">الدفع عند الاستلام — سيُفتح واتساب بتفاصيل طلبك</p>
+    </form>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="admin-login" id="adminLogin">
+  <div class="login-box">
+    <div style="font-size:2rem;margin-bottom:0.75rem">🔐</div>
+    <div class="login-title">لوحة التحكم</div>
+    <div class="login-sub">أدخلي كلمة المرور للدخول</div>
+    <input class="login-input" type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkLogin()"/>
+    <button class="login-btn" onclick="checkLogin()">دخول</button>
+    <div class="login-error" id="loginError">كلمة المرور غير صحيحة</div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-top">
+      <div>
+        <div class="admin-top-title">⚙️ لوحة التحكم</div>
+        <div class="admin-top-sub">Joelle Cosmétique — Admin Dashboard</div>
+      </div>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="atab active" onclick="switchTab('products',this)">📦 المنتجات</button>
+      <button class="atab" onclick="switchTab('add',this)">➕ إضافة منتج</button>
+      <button class="atab" onclick="switchTab('settings',this)">⚙️ الإعدادات</button>
+      <button class="atab" onclick="switchTab('stats',this)">📊 إحصائيات</button>
+      <button class="atab" onclick="switchTab('delivery',this)">🚚 التوصيل</button>
+    </div>
+
+    <!-- TAB: PRODUCTS -->
+    <div class="admin-body">
+      <div class="admin-section active" id="tab-products">
+        <div class="admin-products-list" id="adminProductsList"></div>
+        <button class="save-btn" onclick="saveAllChanges()">💾 حفظ جميع التغييرات</button>
+      </div>
+
+      <!-- TAB: ADD -->
+      <div class="admin-section" id="tab-add">
+        <div class="admin-add-form">
+          <h3>إضافة منتج جديد</h3>
+          <div class="form-grid">
+            <label class="admin-label">اسم المنتج
+              <input class="admin-input" id="np-name" placeholder="مثال: Rose Glow Serum"/>
+            </label>
+            <!-- Dynamic brand: select existing or type new -->
+            <label class="admin-label">العلامة التجارية
+              <select class="admin-select" id="np-brand" onchange="toggleNewBrand(this)">
+                <option value="VENUS">VENUS</option>
+                <option value="RUBY ROSE">RUBY ROSE</option>
+                <option value="__new__">+ إضافة علامة جديدة</option>
+              </select>
+              <input class="admin-input" id="np-brand-new" placeholder="اسم العلامة الجديدة" style="display:none;margin-top:6px"/>
+            </label>
+            <label class="admin-label">السعر (DA)
+              <input class="admin-input" id="np-price" type="number" placeholder="1500"/>
+            </label>
+            <label class="admin-label">الشارة
+              <select class="admin-select" id="np-badge">
+                <option value="">بدون شارة</option>
+                <option value="new">جديد</option>
+                <option value="bestseller">الأكثر مبيعاً</option>
+              </select>
+            </label>
+            <label class="admin-label">التقييم (نجوم)
+              <select class="admin-select" id="np-stars">
+                <option value="5">★★★★★</option>
+                <option value="4">★★★★☆</option>
+                <option value="3">★★★☆☆</option>
+              </select>
+            </label>
+            <!-- Color selector -->
+            <label class="admin-label">ألوان المنتج (اختياري)
+              <div id="np-colors-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px"></div>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <input type="color" id="np-color-pick" value="#c9a96e" style="width:36px;height:32px;border:1px solid rgba(201,169,110,0.3);border-radius:4px;cursor:pointer;padding:2px"/>
+                <input class="admin-input" id="np-color-label" placeholder="اسم اللون (مثال: وردي)" style="flex:1"/>
+                <button type="button" onclick="addColor()" style="padding:0 12px;background:var(--gold);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:0.8rem">+</button>
+              </div>
+            </label>
+            <label class="admin-label">لون الخلفية
+              <select class="admin-select" id="np-bg">
+                <option value="bg-rose">وردي</option>
+                <option value="bg-gold">ذهبي</option>
+                <option value="bg-lavender">بنفسجي</option>
+                <option value="bg-mint">نعناعي</option>
+                <option value="bg-peach">خوخي</option>
+                <option value="bg-sky">سماوي</option>
+                <option value="bg-cream">كريمي</option>
+                <option value="bg-blush">خد وردي</option>
+              </select>
+            </label>
+            <label class="admin-label form-full">وصف المنتج
+              <textarea class="admin-textarea" id="np-desc" placeholder="وصف مختصر وجميل للمنتج..."></textarea>
+            </label>
+            <label class="admin-label">الإيموجي (رمز المنتج)
+              <input class="admin-input" id="np-emoji" placeholder="💄" maxlength="2"/>
+            </label>
+            <!-- Multiple images -->
+            <div class="form-full">
+              <div class="admin-label" style="margin-bottom:8px">صور المنتج (يمكن رفع عدة صور)</div>
+              <div class="img-upload-area" id="uploadArea" onclick="document.getElementById('np-imgs').click()" style="cursor:pointer">
+                <input type="file" accept="image/*" id="np-imgs" multiple style="display:none" onchange="previewImgs(this)"/>
+                <div class="upload-icon">📷</div>
+                <div class="upload-hint" id="np-imgs-hint">اضغطي لرفع صور</div>
+              </div>
+              <div id="np-imgs-preview" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+            </div>
+          </div>
+          <button class="save-btn" onclick="addNewProduct()">➕ إضافة المنتج</button>
+        </div>
+      </div>
+
+      <!-- TAB: SETTINGS -->
+      <div class="admin-section" id="tab-settings">
+        <div class="admin-settings-grid">
+          <!-- HERO BG -->
+          <div class="settings-row">
+            <label>🖼 صورة خلفية قسم الهيرو</label>
+            <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;margin-top:0.5rem">
+              <div class="img-upload-area" id="heroBgUploadArea" style="min-width:180px;flex:1;max-width:320px;position:relative;overflow:hidden">
+                <input type="file" accept="image/*" id="set-herobg" onchange="previewHeroBg(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%"/>
+                <div class="upload-icon">🏪</div>
+                <div class="upload-hint" id="heroBgHint">اضغطي لرفع صورة المحل</div>
+                <img id="heroBgPreview" style="display:none;width:100%;max-height:100px;object-fit:cover;border-radius:4px;margin-top:6px"/>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.5rem">
+                <div style="font-size:0.75rem;color:var(--ink-soft);line-height:1.6">
+                  ستظهر الصورة كخلفية<br>للجزء الأول من الموقع<br>مع overlay شفاف للنص
+                </div>
+                <div>
+                  <label style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-mid);display:block;margin-bottom:4px">شفافية الـ Overlay</label>
+                  <input type="range" min="0" max="90" value="75" id="overlayOpacity" step="5" oninput="updateOverlay(this.value)" style="width:140px"/>
+                  <span id="overlayVal" style="font-size:0.75rem;color:var(--gold);margin-right:6px">75%</span>
+                </div>
+                <button onclick="removeHeroBg()" style="font-size:0.72rem;padding:5px 12px;border:1px solid rgba(192,57,43,0.4);border-radius:2px;background:none;color:#c0392b;cursor:pointer;text-align:center">🗑 إزالة الصورة</button>
+              </div>
+            </div>
+          </div>
+          <div class="settings-row">
+            <label>رقم واتساب للطلبات</label>
+            <input class="admin-input" id="set-phone" placeholder="213661841978" style="max-width:280px"/>
+            <p>الطلبات ستُرسل على هذا الرقم مباشرة</p>
+          </div>
+          <div class="settings-row">
+            <label>اسم المتجر</label>
+            <input class="admin-input" id="set-storename" placeholder="Joelle Cosmétique" style="max-width:320px"/>
+          </div>
+          <div class="settings-row">
+            <label>كلمة مرور لوحة التحكم</label>
+            <input class="admin-input" id="set-pass" type="password" placeholder="كلمة المرور الجديدة" style="max-width:280px"/>
+            <p>اتركيها فارغة إن لم تريدي التغيير</p>
+          </div>
+          <button class="save-btn" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+        </div>
+      </div>
+
+      <!-- TAB: DELIVERY -->
+      <div class="admin-section" id="tab-delivery">
+
+        <!-- Companies -->
+        <div class="delivery-block">
+          <div class="delivery-block-title">🏢 شركات التوصيل</div>
+          <div id="companiesList" style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1rem"></div>
+          <div class="delivery-add-row">
+            <input class="admin-input" id="co-name" placeholder="اسم الشركة"/>
+            <select class="admin-select" id="co-type">
+              <option value="custom">مخصص</option>
+              <option value="yalidine">Yalidine</option>
+              <option value="zr">ZR Express</option>
+            </select>
+            <button class="dlv-add-btn" onclick="addCompany()">+ إضافة</button>
+          </div>
+        </div>
+
+        <!-- Wilaya prices -->
+        <div class="delivery-block">
+          <div class="delivery-block-title">🗺 أسعار التوصيل بالولاية</div>
+          <p style="font-size:0.78rem;color:var(--ink-soft);margin-bottom:1rem">يمكنك رفع ملف CSV: <code>رقم الولاية, اسم الولاية, سعر المنزل, سعر المكتب</code></p>
+          <div class="delivery-add-row" style="flex-wrap:wrap;gap:0.6rem">
+            <div class="img-upload-area" style="padding:0.6rem 1rem;flex:1;min-width:180px;position:relative;overflow:hidden">
+              <input type="file" accept=".csv" id="csv-upload" onchange="importCSV(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%"/>
+              <span style="font-size:0.8rem;color:var(--ink-soft)">📂 رفع ملف CSV</span>
+            </div>
+            <button class="dlv-add-btn" onclick="exportCSV()">⬇ تصدير CSV</button>
+          </div>
+          <div id="wilayaPricesTable" style="margin-top:1rem;overflow-x:auto"></div>
+        </div>
+
+        <!-- Yalidine -->
+        <div class="delivery-block">
+          <div class="delivery-block-title" style="display:flex;align-items:center;gap:0.5rem">
+            <span class="dlv-badge" style="background:#ff6b35">Yalidine</span> إعدادات الربط
+          </div>
+          <div class="form-grid" style="margin-top:0.75rem">
+            <label class="admin-label">Token / API Key
+              <input class="admin-input" id="yal-token" placeholder="Bearer token..."/>
+            </label>
+            <label class="admin-label">Partner ID
+              <input class="admin-input" id="yal-partner" placeholder="Partner ID"/>
+            </label>
+            <label class="admin-label form-full">Webhook URL (للاستقبال)
+              <input class="admin-input" id="yal-webhook" placeholder="https://..."/>
+            </label>
+          </div>
+          <div style="display:flex;gap:0.75rem;margin-top:0.75rem;flex-wrap:wrap">
+            <button class="dlv-add-btn" onclick="saveDeliveryIntegration('yalidine')">💾 حفظ</button>
+            <button class="dlv-test-btn" onclick="testIntegration('yalidine')">🔌 اختبار الاتصال</button>
+          </div>
+          <div id="yal-status" class="dlv-status"></div>
+        </div>
+
+        <!-- ZR Express -->
+        <div class="delivery-block">
+          <div class="delivery-block-title" style="display:flex;align-items:center;gap:0.5rem">
+            <span class="dlv-badge" style="background:#2563eb">ZR Express</span> إعدادات الربط
+          </div>
+          <div class="form-grid" style="margin-top:0.75rem">
+            <label class="admin-label">API Key
+              <input class="admin-input" id="zr-key" placeholder="API Key"/>
+            </label>
+            <label class="admin-label">Client ID
+              <input class="admin-input" id="zr-client" placeholder="Client ID"/>
+            </label>
+            <label class="admin-label form-full">Secret
+              <input class="admin-input" id="zr-secret" placeholder="Client Secret" type="password"/>
+            </label>
+          </div>
+          <div style="display:flex;gap:0.75rem;margin-top:0.75rem;flex-wrap:wrap">
+            <button class="dlv-add-btn" onclick="saveDeliveryIntegration('zr')">💾 حفظ</button>
+            <button class="dlv-test-btn" onclick="testIntegration('zr')">🔌 اختبار الاتصال</button>
+          </div>
+          <div id="zr-status" class="dlv-status"></div>
+        </div>
+
+      </div>
+
+      <!-- TAB: STATS -->
+      <div class="admin-section" id="tab-stats">
+        <div class="admin-stats">
+          <div class="stat-box">
+            <div class="stat-num" id="stat-products">0</div>
+            <div class="stat-lbl">إجمالي المنتجات</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-venus">0</div>
+            <div class="stat-lbl">منتجات VENUS</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-ruby">0</div>
+            <div class="stat-lbl">منتجات RUBY ROSE</div>
+          </div>
+        </div>
+        <div id="statsProductsList" style="display:flex;flex-direction:column;gap:0.6rem"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN TRIGGER (hidden in footer) -->
+<button id="adminTrigger" onclick="openAdminLogin()"
+  style="position:fixed;bottom:1.5rem;right:1.5rem;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--ink);border:1px solid rgba(201,169,110,0.3);
+  color:var(--gold);font-size:1rem;cursor:pointer;
+  opacity:0.35;transition:opacity 0.2s;z-index:90;"
+  title="لوحة التحكم"
+  onmouseenter="this.style.opacity=1" onmouseleave="this.style.opacity=0.35">
+  ⚙️
+</button>
+
+<!-- Firebase SDKs (compat v9) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>
